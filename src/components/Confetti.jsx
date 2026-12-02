@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 
-const COLORS = ['#a855f7', '#f472b6', '#22d3ee', '#fcd34d', '#34d399', '#fb7185', '#ffffff']
+const COLORS = ['#ff3fb4', '#9b3cff', '#20d6d0', '#ffb52e', '#5dffa8', '#ff6fd6', '#ffffff']
 
 export default function Confetti({ count = 90 }) {
   const pieces = useMemo(
@@ -19,7 +19,7 @@ export default function Confetti({ count = 90 }) {
   )
 
   return (
-    <div className="pointer-events-none fixed inset-0 overflow-hidden z-50">
+    <div className="confetti" aria-hidden="true">
       {pieces.map((p) => (
         <span
           key={p.id}

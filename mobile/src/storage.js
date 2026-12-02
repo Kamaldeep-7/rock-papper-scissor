@@ -21,7 +21,10 @@ function migrate(s) {
   return s
 }
 
-const cache = { name: '', stats: {}, achievements: [], dailyDone: '' }
+const PREFS_KEY = 'rps:prefs'
+const DEFAULT_PREFS = { variantId: 'classic', matchLength: 5, difficulty: 'medium', p2: 'Player 2', notifications: true }
+
+const cache = { name: '', stats: {}, achievements: [], dailyDone: '', prefs: { ...DEFAULT_PREFS } }
 let hydrated = false
 
 export async function hydrate() {
@@ -37,6 +40,8 @@ export async function hydrate() {
     const achRaw = await AsyncStorage.getItem(ACH_KEY)
     cache.achievements = achRaw ? JSON.parse(achRaw) : []
     cache.dailyDone = (await AsyncStorage.getItem(DAILY_KEY)) || ''
+    const prefsRaw = await AsyncStorage.getItem(PREFS_KEY)
+    cache.prefs = { ...DEFAULT_PREFS, ...(prefsRaw ? JSON.parse(prefsRaw) : {}) }
   } catch {
     cache.stats.cpu = { ...DEFAULT_STATS }
     cache.stats.friend = { ...DEFAULT_STATS }
@@ -147,4 +152,34 @@ export function getDailyDoneDate() {
 export function markDailyDone(dateKey) {
   cache.dailyDone = dateKey
   AsyncStorage.setItem(DAILY_KEY, dateKey).catch(() => {})
+}
+
+/* ---------- avatar ---------- */
+const AVATAR_KEY = 'rps:avatar'
+export async function hydrateAvatar() {
+  try { cache.avatar = (await AsyncStorage.getItem(AVATAR_KEY)) || 'cool' } catch { cache.avatar = 'cool' }
+}
+export function getAvatarId() {
+  return cache.avatar || 'cool'
+}
+export function setAvatarId(id) {
+  cache.avatar = id
+  AsyncStorage.setItem(AVATAR_KEY, id).catch(() => {})
+}
+
+/* ---------- preferences ---------- */
+export function getPrefs() {
+  return { ...DEFAULT_PREFS, ...cache.prefs }
+}
+export function savePrefs(prefs) {
+  cache.prefs = prefs
+  AsyncStorage.setItem(PREFS_KEY, JSON.stringify(prefs)).catch(() => {})
+}
+
+/** Clears stats, awards and the daily flag. Keeps name, avatar and preferences. */
+export function resetProgress() {
+  cache.stats = { cpu: { ...DEFAULT_STATS, winsByChoice: {}, variantMatchWins: {} }, friend: { ...DEFAULT_STATS, winsByChoice: {}, variantMatchWins: {} } }
+  cache.achievements = []
+  cache.dailyDone = ''
+  AsyncStorage.multiRemove([STATS_PREFIX + 'cpu', STATS_PREFIX + 'friend', ACH_KEY, DAILY_KEY, 'rps:coins']).catch(() => {})
 }

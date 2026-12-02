@@ -121,3 +121,38 @@ export function getDailyDoneDate() {
 export function markDailyDone(dateKey) {
   try { localStorage.setItem(DAILY_KEY, dateKey) } catch {}
 }
+
+/* ---------- avatar ---------- */
+const AVATAR_KEY = 'rps:avatar'
+export function getAvatarId() {
+  try { return localStorage.getItem(AVATAR_KEY) || 'cool' } catch { return 'cool' }
+}
+export function setAvatarId(id) {
+  try { localStorage.setItem(AVATAR_KEY, id) } catch {}
+}
+
+/* ---------- preferences ---------- */
+const PREFS_KEY = 'rps:prefs'
+const DEFAULT_PREFS = { variantId: 'classic', matchLength: 5, difficulty: 'medium', p2: 'Player 2', notifications: true }
+
+export function getPrefs() {
+  try {
+    const raw = localStorage.getItem(PREFS_KEY)
+    return { ...DEFAULT_PREFS, ...(raw ? JSON.parse(raw) : {}) }
+  } catch {
+    return { ...DEFAULT_PREFS }
+  }
+}
+export function savePrefs(prefs) {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)) } catch {}
+}
+
+/** Clears stats, awards and the daily flag. Keeps name, avatar and preferences. */
+export function resetProgress() {
+  try {
+    // 'rps:coins' is a leftover from an older version; cleared here too.
+    for (const k of [STATS_PREFIX + 'cpu', STATS_PREFIX + 'friend', ACH_KEY, DAILY_KEY, 'rps:coins']) {
+      localStorage.removeItem(k)
+    }
+  } catch {}
+}

@@ -1,24 +1,44 @@
+// Neon synthwave palette — matches the web design tokens in src/index.css
 export const colors = {
-  bg: '#0f0729',
-  bgDeep: '#08031a',
-  card: 'rgba(15, 23, 42, 0.7)',
-  cardSoft: 'rgba(15, 23, 42, 0.5)',
-  border: 'rgba(71, 85, 105, 0.7)',
-  borderSoft: 'rgba(71, 85, 105, 0.4)',
-  purple: '#a855f7',
-  purpleDeep: 'rgba(126, 34, 206, 0.45)',
-  pink: '#f472b6',
-  cyan: '#22d3ee',
-  cyanDeep: 'rgba(14, 116, 144, 0.45)',
-  green: '#34d399',
-  red: '#fb7185',
-  amber: '#fcd34d',
-  white: '#ffffff',
-  text: '#e2e8f0',
-  textDim: '#94a3b8',
-  textMute: '#64748b',
+  bg: '#1a1033',
+  bg2: '#22143f',
+  panel: 'rgba(38,22,72,0.85)',
+  panel2: 'rgba(255,255,255,0.06)',
+  edge: 'rgba(255,255,255,0.16)',
+  ink: '#ffffff',
+  muted: '#c6b8e6',
+  pink: '#ff3fb4',
+  pinkSoft: '#ff8ad4',
+  purple: '#9b3cff',
+  teal: '#20d6d0',
+  gold: '#ffb52e',
+  green: '#2fd17a',
+  greenSoft: '#5dffa8',
+  red: '#ff6b86',
+  rock: '#ff5a6e',
+  paper: '#ffd166',
+  scissors: '#20d6d0',
+  lizard: '#8ef04a',
+  spock: '#b48bff',
 }
 
 export const font = {
-  display: 'PressStart2P_400Regular',
+  hd: 'Exo2_700Bold',
+  hdItalic: 'Exo2_800ExtraBold_Italic',
+  hdBlack: 'Exo2_900Black_Italic',
+  hdSemi: 'Exo2_600SemiBold',
+  tx: 'Barlow_400Regular',
+  txSemi: 'Barlow_600SemiBold',
+  script: 'Yellowtail_400Regular',
+}
+
+/** Coloured glow. Works on iOS; Android 9+ tints the elevation shadow. */
+export function glow(color, radius = 14, elevation = 10) {
+  return {
+    shadowColor: color,
+    shadowOpacity: 0.85,
+    shadowRadius: radius,
+    shadowOffset: { width: 0, height: 0 },
+    elevation,
+  }
 }

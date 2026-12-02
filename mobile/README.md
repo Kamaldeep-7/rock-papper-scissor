@@ -5,7 +5,8 @@ Socket.IO server hosted at `https://rps-hastagfuggi.onrender.com`.
 
 ## What's different from the web build
 
-- **Styling**: NativeWind (Tailwind for React Native). Most classes carry over.
+- **Styling**: React Native `StyleSheet` with `expo-linear-gradient` and `react-native-svg`,
+  matching the web's neon synthwave design.
 - **Storage**: `AsyncStorage` instead of `localStorage`.
 - **Audio**: stubbed. The web version generates tones with the Web Audio API,
   which has no native equivalent. The `sounds.*` API is preserved as no-ops so
@@ -79,8 +80,8 @@ out-of-band to the Render disk.
 
 ### Alternative: host the APK on GitHub Releases
 
-If you don't want a large file in the repo, change the button's `href` in
-`src/game/Menu.jsx` from `/downloads/rps.apk` to the GitHub release asset URL.
+If you don't want a large file in the repo, change the "Get the Android App" link's `href` in
+`src/screens/MainTabs.jsx` (web) from `/downloads/rps.apk` to the GitHub release asset URL.
 
 ## Local APK build (advanced)
 
@@ -96,11 +97,17 @@ The signed APK lands at `android/app/build/outputs/apk/release/app-release.apk`.
 
 ## File map
 
-- `App.jsx` — root, hydrates storage and font, switches screens
-- `src/game/Menu.jsx` — name/variant/match-length picker + mode buttons
-- `src/game/CpuGame.jsx` — solo vs CPU
-- `src/game/FriendsLobby.jsx` — create/join room
-- `src/game/FriendGame.jsx` — multiplayer match
+- `App.jsx` — root: loads fonts and storage, bottom tabs, full-screen overlays
+- `src/theme.js` — neon synthwave colours, fonts and glow helper
+- `src/ui/` — icons (react-native-svg), neon buttons/cards/tiles, modal + toast
+- `src/screens/MainTabs.jsx` — Home, Awards, Profile, Settings tabs
+- `src/screens/Setup.jsx` — "Set Up Your Match" (variant, length, difficulty)
+- `src/screens/Friend.jsx` — pass & play, create room, join room
+- `src/screens/Arena.jsx` — match screen layout
+- `src/screens/LocalGame.jsx` — vs CPU and pass & play logic
+- `src/screens/OnlineGame.jsx` — online room match
+- `src/game/progress.js` — stats, coins, achievements and daily challenge rewards
+- `assets/design/` — artwork and animated backgrounds from the design
 - `src/socket.js` — Socket.IO client pointed at the Render server
-- `src/storage.js` — AsyncStorage-backed name/stats
+- `src/storage.js` — AsyncStorage-backed name, stats, coins and preferences
 - `src/audio.js` — muted-flag + sound stubs

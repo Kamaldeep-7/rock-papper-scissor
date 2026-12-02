@@ -32,4 +32,6 @@ export const sounds = {
   draw: noop,
   victory: noop,
   defeat: noop,
+  chime: noop,
+  start: noop,
 }

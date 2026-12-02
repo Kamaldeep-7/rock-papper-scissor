@@ -66,6 +66,12 @@ export const sounds = {
     const notes = [523, 659, 784, 1047]
     notes.forEach((f, i) => beep({ freq: f, dur: 0.16, vol: 0.22, delay: i * 0.1 }))
   },
+  chime() {
+    ;[784, 988, 1319].forEach((f, i) => beep({ freq: f, dur: 0.14, type: 'triangle', vol: 0.12, delay: i * 0.09 }))
+  },
+  start() {
+    ;[523, 659, 784].forEach((f, i) => beep({ freq: f, dur: 0.12, type: 'triangle', vol: 0.12, delay: i * 0.1 }))
+  },
   defeat() {
     const notes = [392, 349, 311, 262]
     notes.forEach((f, i) => beep({ freq: f, dur: 0.22, type: 'sawtooth', vol: 0.18, delay: i * 0.13 }))

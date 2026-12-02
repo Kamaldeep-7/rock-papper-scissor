@@ -34,6 +34,7 @@ const CHALLENGES = [
     title: 'Bring a Friend',
     desc: 'Win a friend match today',
     check: (ctx) => ctx.outcome === 'win' && ctx.mode === 'friend',
+    mode: 'friend',
   },
 ]
 
